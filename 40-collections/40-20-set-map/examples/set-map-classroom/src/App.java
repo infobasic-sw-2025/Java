@@ -53,12 +53,23 @@ public class App {
         mappaStudenti.put(s3.getMatricola(), s3);
         System.out.println(mappaStudenti);
 
-        // la mappa e il Set contengono gli stessi oggetti: cambiarne uno si vede da tutte e due
+        // ===== Set e Map contengono riferimenti, non copie =====
+        // s1 si cambia fuori dalla mappa, ma la modifica si vede anche dentro
+        s1.setMatricola("DA_ELIMINARE_DI_NUOVO");
+        System.out.println(mappaStudenti); // la chiave resta "M001", il valore ha la matricola nuova
+
+        // stessa cosa passando dalla mappa: si cambiano gli oggetti, non delle copie
         for (Map.Entry<String, Studente> e : mappaStudenti.entrySet()) {
-            e.getValue().setClasse("3SW");
+            e.getValue().setMatricola("DA_ELIMINARE");
             System.out.println(e.getKey() + " - " + e.getValue());
         }
-        System.out.println(studenti);
+        System.out.println(mappaStudenti);
+        System.out.println(studenti); // anche il Set vede le modifiche: sono gli stessi oggetti
+
+        // Attenzione: matricola è il campo di equals e hashCode
+        // ora il Set ha due studenti "uguali" e non ritrova s1, che ha cambiato hashCode
+        System.out.println(studenti.contains(s1)); // false, anche se s1 è ancora lì dentro
+        System.out.println(studenti.remove(s1));   // false: non si riesce più a toglierlo
 
         // ===== Togliere coppie da una Map: l'Iterator di entrySet() =====
         // una Map non ha iterator(): si scorre una delle sue viste, entrySet(), keySet() o values()
@@ -79,12 +90,5 @@ public class App {
             }
         }
         System.out.println(mappaStudenti.isEmpty()); // true
-
-        // ===== Attenzione: non cambiare i campi usati da equals e hashCode =====
-        // s1 è nel Set con l'hashCode di "M001"; dopo il cambio il Set lo cerca nel posto sbagliato
-        s1.setMatricola("M999");
-        System.out.println(studenti.contains(s1)); // false, anche se s1 è ancora lì dentro
-        System.out.println(studenti.remove(s1));   // false: non si riesce più a toglierlo
-        System.out.println(studenti);
     }
 }
