@@ -4,15 +4,14 @@ import com.example.model.Studente;
 import com.example.service.StudenteService;
 import io.javalin.Javalin;
 import io.javalin.http.Context; // occhio agli import corretti
+import lombok.RequiredArgsConstructor;
 
 // Controller lega la richiesta HTTP invocando il Service corrispondente e scrive la risposta
+// @RequiredArgsConstructor genera il costruttore con i campi final
+@RequiredArgsConstructor
 public class StudenteController {
 
     private final StudenteService service;
-
-    public StudenteController(StudenteService service) {
-        this.service = service;
-    }
 
     public void registraRotte(Javalin app) {
         // negli endpoint devo mettere il nome dell'entità (studenti) e i metodi
