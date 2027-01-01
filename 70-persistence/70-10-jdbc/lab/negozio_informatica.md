@@ -127,7 +127,3 @@ Le tastiere passano da 50 a 40. Una successiva richiesta di 200 pezzi riceve un 
 ### Esercizio 8: Storico vendite e gestione degli errori
 
 Esporre lo storico delle vendite, dalla più recente, con il nome del prodotto. Verificare poi che ogni endpoint risponda alle richieste errate con lo stato corretto e un messaggio comprensibile, senza dettagli tecnici, anche quando il database non è disponibile.
-
-## Progetto facoltativo
-
-Vigili Urbani: il gestionale delle multe di un comando di polizia locale, da progettare partendo dalla richiesta del cliente. La traccia viene consegnata a parte.
